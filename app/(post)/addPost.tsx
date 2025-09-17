@@ -47,7 +47,7 @@ export default function AddPost() {
     }
   };
 
-  const styleNotPublished = "!bg-['#efefef'] !!text-black";
+  const styleNotPublished = "!bg-['#efefef'] !text-black";
 
   return (
     <View className="p-4 flex-1 bg-white gap-y-4">
