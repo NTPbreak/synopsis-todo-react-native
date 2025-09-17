@@ -20,6 +20,7 @@ interface Colors {
   background: string;
   text: string;
   border: string;
+  waiting: string
 }
 
 interface ThemeContextType {
@@ -95,6 +96,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     background: "#0B0B0B",
     text: "#FFFFFF",
     border: "#FFFFFF",
+    waiting: "#fbcabb"
   };
 
   const lightColors: Colors = {
@@ -106,6 +108,8 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     background: "#FFFFFF",
     text: "#111827",
     border: "#BEBCBCFF",
+    waiting: "#fbcabb"
+
   };
 
   const colors = useMemo(() => (isDark ? darkColors : lightColors), [isDark]);

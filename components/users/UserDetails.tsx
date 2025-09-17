@@ -1,7 +1,7 @@
 import React, { ReactNode } from "react";
 import { StyleProp, View, ViewProps, ViewStyle } from "react-native";
-import Avatar from "./Avatar";
-import Text from "./Text";
+import Avatar from "../ui/Avatar";
+import Text from "../ui/Text";
 
 interface UserDetailsProperties extends ViewProps {
   name: string;
@@ -21,10 +21,10 @@ export default function UserDetails({
 }: UserDetailsProperties) {
   return (
     <View style={style} {...props}>
-      <View style={{ flexDirection: "row", alignItems: "center" }}>
+      <View className="flex flex-row justify-between items-center">
         <Avatar circle={true} size="md" />
-        <View style={{ marginLeft: 8 }}>
-          <Text variant="body" style={{ fontWeight: "bold" }}>
+        <View className="ml-3">
+          <Text variant="body" className="font-bold">
             {name}
           </Text>
           <Text variant="caption">{email}</Text>
@@ -32,7 +32,7 @@ export default function UserDetails({
         </View>
       </View>
 
-      {children && <View style={{ marginTop: 8 }}>{children}</View>}
+      {children && <View>{children}</View>}
     </View>
   );
 }

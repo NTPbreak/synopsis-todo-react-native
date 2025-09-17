@@ -1,11 +1,13 @@
+import { useTheme } from "@/constants/themeColor";
 import { Stack } from "expo-router";
 
 export default function RootLayout() {
+  const { colors } = useTheme();
   return (
     <Stack
       screenOptions={{
         headerStyle: {
-          backgroundColor: "#f24e0e",
+          backgroundColor: colors.primary,
         },
         headerTintColor: "#fff",
         headerTitleStyle: {
@@ -13,7 +15,7 @@ export default function RootLayout() {
         },
       }}
     >
-      <Stack.Screen name="index" options={{ title: "Posts" }} />
+      <Stack.Screen name="[id]" options={{ title: "Posts" }} />
       <Stack.Screen name="addPost" options={{ title: "Ajouter un post" }} />
     </Stack>
   );

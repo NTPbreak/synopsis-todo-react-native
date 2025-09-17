@@ -1,4 +1,5 @@
 import { useTheme } from "@/constants/themeColor";
+import { cn } from "@/lib/utils";
 import React, { ReactNode } from "react";
 import {
   ActivityIndicator,
@@ -7,14 +8,19 @@ import {
   TouchableOpacity,
   ViewStyle,
 } from "react-native";
+import Text from "./Text";
 
-interface ButtonProperties {
+export interface ButtonProperties {
   onPress?: () => void;
   variant?: "primary" | "secondary" | "dark";
   disabled?: boolean;
   loading?: boolean;
   style?: StyleProp<ViewStyle>;
+  className?: string;
   children?: ReactNode;
+  title?: string;
+  indicatorType?: 1 | 2,
+  titleIndicator?: string
 }
 
 const Button = ({
@@ -24,67 +30,62 @@ const Button = ({
   loading = false,
   style,
   children,
+  className,
+  title,
+  indicatorType,
+  titleIndicator,
   ...props
 }: ButtonProperties) => {
-  // Le hook est appelé à l'intérieur du composant
   const { colors, borderRadius, spacing, typography } = useTheme();
 
-  // Style de base pour tous les boutons
-  const baseButtonStyle: ViewStyle = {
-    paddingVertical: spacing.sm + 4, // 12px
-    paddingHorizontal: spacing.xl, // 32px
-    borderRadius: borderRadius.md, // 8px
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    flexDirection: "row",
-  };
-
-  // Style de base pour le texte
   const baseTextStyle: TextStyle = {
     ...typography.body,
-    fontWeight: "regular",
+    fontWeight: "500",
   };
 
-  // Construction des styles dynamiques
-  const buttonStyle = [
-    baseButtonStyle,
-    // Styles pour la variante "primary"
-    variant === "primary" && { backgroundColor: colors.primary },
-    // Styles pour la variante "secondary"
-    variant === "secondary" && {
-      backgroundColor: colors.background,
-      borderWidth: 1,
-      borderColor: colors.primary,
-    },
-    variant === "dark" && {
-      backgroundColor: colors.dark,
-    },
-    // Style pour l'état désactivé
-    disabled && { backgroundColor: "#cccccc" },
-    style,
-  ];
+  let baseClass =
+    "flex-row items-center justify-center px-8 py-3 rounded-md";
 
-  const textStyle: StyleProp<TextStyle> = [
-    baseTextStyle,
-    variant === "primary" && { color: colors.background }, // Texte blanc sur fond primaire
-    variant === "secondary" && { color: colors.primary }, // Texte primaire sur fond blanc
-    disabled && { color: "#666666" },
-  ];
+  // Gestion des variantes
+  let variantStyle: ViewStyle = {};
+  let textStyle: TextStyle = { ...baseTextStyle };
+
+  if (variant === "primary") {
+    variantStyle = { backgroundColor: colors.primary };
+    textStyle.color = colors.background;
+  } else if (variant === "secondary") {
+    variantStyle = {
+      backgroundColor: "#efefef",
+    };
+  } else if (variant === "dark") {
+    variantStyle = { backgroundColor: colors.dark };
+    textStyle.color = colors.background;
+  }
+
+  if (disabled) {
+    variantStyle = { backgroundColor: "#efefef" };
+    textStyle = { color: "#A1A0A0FF" };
+  }
+
+  if (loading) {
+    variantStyle = { backgroundColor: colors.waiting };
+    textStyle = { color: "white" };
+  }
 
   return (
     <TouchableOpacity
       onPress={onPress}
       disabled={disabled || loading}
-      style={buttonStyle as StyleProp<ViewStyle>}
+      className={cn(baseClass, className)}
+      style={[variantStyle, style, className?.includes('flex-1') && { flex: 1 }]}
       {...props}
     >
-      {loading ? (
+      {loading ? (indicatorType === 1 ?
         <ActivityIndicator
           color={variant === "primary" ? colors.background : colors.primary}
-        />
+        /> : <Text style={textStyle}>{titleIndicator + "..."}</Text>
       ) : (
-        children
+        title ? <Text style={textStyle}>{title}</Text> : children
       )}
     </TouchableOpacity>
   );

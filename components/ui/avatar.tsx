@@ -37,10 +37,8 @@ export default function Avatar({
     {
       width: avatarSize,
       height: avatarSize,
-      alignItems: "center",
-      justifyContent: "center",
-      overflow: "hidden",
-      padding: 20,
+      backgroundColor: colors.dark,
+      borderRadius: circle ? avatarSize / 2 : rounded ? borderRadius.md : 0,
     },
     style,
   ];
@@ -48,19 +46,19 @@ export default function Avatar({
   return (
     <View
       style={avatarStyle}
-      className={`
-        flex overflow-hidden
-        p-5
-        bg-dark
+      className="
+        overflow-hidden
         items-center justify-center
-        ${circle ? `rounded-full` : ""}
-        ${rounded ? `rounded-md` : ""}
-      `}
+      "
     >
       {src ? (
         <Image source={src} style={{ width: "100%", height: "100%" }} />
       ) : (
-        <User width={25} height={25} color="white" />
+        <User
+          width={avatarSize * 0.5}
+          height={avatarSize * 0.5}
+          color="white"
+        />
       )}
     </View>
   );
