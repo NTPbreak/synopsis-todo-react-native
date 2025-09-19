@@ -4,9 +4,8 @@ import Post from "@/models/post";
 export const PostServices = {
    fetchPostsForUser: async (userId: number) => {
       try {
-         const posts = await apiClient.get(`${API_ENDPOINTS.POSTS}`) as Array<Post>;
-         let postsUser = posts.filter((post: Post) => post.userId === userId);
-         return { succes: true, data: postsUser };
+         const posts = await apiClient.get(`${API_ENDPOINTS.USERS}/${userId}/${API_ENDPOINTS.POSTS}`) as Array<Post>;
+         return { succes: true, data: posts };
       } catch (error) {
          //@ts-ignore
          return { success: false, error: error.message }
@@ -15,8 +14,9 @@ export const PostServices = {
    ,
    addPostForUser: async (postData: any) => {
       try {
-         await apiClient.post(`${API_ENDPOINTS.POSTS}`, postData);
-         return { success: true, message: 'Post bien ajouté' }
+         const data = await apiClient.post(`${API_ENDPOINTS.POSTS}`, postData);
+         console.log(data);
+         return { success: true, message: 'Post bien ajouté', data: data }
       } catch (error) {
          //@ts-ignore
          return { success: false, error: error.message };

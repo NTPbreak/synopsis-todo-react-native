@@ -9,7 +9,7 @@ import { Alert, TextInput, View } from "react-native";
 
 export default function AddPost() {
   const router = useRouter();
-  const { userId } = useLocalSearchParams(); // Récupère userId depuis l'URL
+  const { userId } = useLocalSearchParams();
 
   const [title, setTitle] = useState<string>("");
   const [category, setCategory] = useState<string>("");
@@ -21,33 +21,30 @@ export default function AddPost() {
 
   const handleSave = async () => {
     if (!title || !content || !userId) {
-      Alert.alert("Erreur", "Le titre et le contenu sont obligatoires.");
+      Alert.alert("Erreur", "Veuillez remplir tout les champs.");
       return;
     }
 
     setIsLoading(true);
+    //@ts-ignore
     const postData: Post = {
-      title,
-      content: content, // 'body' est le nom de la propriété dans le modèle Post
+      title: title,
+      body: content,
       userId: Number(userId),
-      category: category,
-      status: status
-      // Ajoutez d'autres champs si nécessaire
     };
 
-    const result = await PostServices.addPostForUser(postData);
+    const result = await PostServices.addPostForUser([postData]);
     setIsLoading(false);
 
     if (result.success) {
-      Alert.alert("Succès", "Le post a été ajouté avec succès.", [
-        { text: "OK", onPress: () => router.back() } // Retourne à l'écran précédent
+      Alert.alert("Succès", result.message, [
+        { text: "OK", onPress: () => router.back() }
       ]);
     } else {
       Alert.alert("Échec", result.error || "Une erreur est survenue.");
     }
   };
 
-  const styleNotPublished = "!bg-['#efefef'] !text-black";
 
   return (
     <View className="p-4 flex-1 bg-white gap-y-4">
@@ -90,12 +87,18 @@ export default function AddPost() {
       <View>
         <Text variant="body" className="font-bold mb-1">Statut</Text>
         <View className="flex-row gap-x-3 mt-2" >
-          <Button className={`flex-1 ${styleNotPublished}`} onPress={() => setStatus('published')} disabled={status === 'published'} title="Publier" />
-          <Button className="flex-1" onPress={() => setStatus('Not published')} disabled={status === 'Not published'} title="Non Publié" />
+          <Button className={`flex-1 ${status !== 'published' ? "!bg-['#efefef'] " : ""}`} onPress={() => setStatus('published')} >
+            <Text className={`!text-white ${status !== "published" ? "!text-['#A1A0A0FF']" : ''}`}>Publié</Text>
+          </Button>
+          <Button className={`flex-1 ${status !== 'Not published' ? "!bg-['#efefef'] " : ""}`} onPress={() => setStatus('Not published')}>
+            <Text className={` !text-white ${status !== "Not published" ? "!text-['#A1A0A0FF']" : ''}`}>
+              Non Publié
+            </Text>
+          </Button>
         </View>
       </View>
 
-      <Button title="Enregistrer" titleIndicator="Publication en cours..." loading={isLoading} onPress={handleSave} />
+      <Button title="Enregistrer" titleIndicator="Publication en cours..." indicatorType={2} loading={isLoading} onPress={() => { handleSave() }} />
     </View>
   );
 }

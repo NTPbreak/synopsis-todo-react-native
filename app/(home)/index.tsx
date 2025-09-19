@@ -4,8 +4,8 @@ import UserDetailsActions from "@/components/users/UserDetailsAction";
 import { User } from "@/models/user";
 import UserServices from "@/services/userServices";
 import { useRouter } from "expo-router";
-import { useEffect, useState } from "react";
-import { ActivityIndicator, FlatList, Pressable, View } from "react-native";
+import { useCallback, useEffect, useState } from "react";
+import { ActivityIndicator, FlatList, Pressable, RefreshControl, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 export default function Index() {
@@ -14,21 +14,24 @@ export default function Index() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [cadance, setCadance] = useState<number>(5);
+  const loadUsers = async () => {
+    try {
+      setLoading(true);
+      const response = await UserServices.fetchUsers();
+      setUsers(response.data || []);
+    } catch (e) {
+      setError("Impossible de charger les utilisateurs.");
+      console.error(e);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
-    const loadUsers = async () => {
-      try {
-        setLoading(true);
-        const response = await UserServices.fetchUsers();
-        setUsers(response.data || []);
-      } catch (e) {
-        setError("Impossible de charger les utilisateurs.");
-        console.error(e);
-      } finally {
-        setLoading(false);
-      }
-    };
+    loadUsers();
+  }, []);
 
+  const onRefresh = useCallback(() => {
     loadUsers();
   }, []);
 
@@ -51,9 +54,11 @@ export default function Index() {
             keyExtractor={(item) => item.id.toString()}
             renderItem={({ item }) => (
               <Pressable onPress={() => router.push(`/(post)?userId=${item.id}`)}>
-                <UserDetailsActions name={item.firstname + ' ' + item.lastname} email={item.email} numero={item.phone} id={item.id} />
+                <UserDetailsActions name={item.name} email={item.email} numero={item.phone} id={item.id} />
               </Pressable>
             )}
+            refreshControl={<RefreshControl refreshing={loading} onRefresh={onRefresh} />
+            }
             ItemSeparatorComponent={() => <View className="mt-2" />}
             className="mt-2"
           />

@@ -1,7 +1,7 @@
+import Card from "@/components/ui/Card";
+import Text from "@/components/ui/Text";
 import React from "react";
 import { Image, View } from "react-native";
-import Card from "./Card";
-import Text from "./Text";
 
 interface CardPostProperties {
     category: string;
@@ -25,7 +25,7 @@ export default function CardPost({
     // const statusColor = status === "publié" ? "#28a745" : "#dc3545";
 
     return (
-        <Card variant="default" className="mb-1 bg-zinc-200 overflow-hidden">
+        <Card variant="default" className="mb-1 bg-zinc-100 overflow-hidden">
             {/* En-tête : Image ou Texte centré */}
             {imageUrl ? (
                 <Image
@@ -44,8 +44,8 @@ export default function CardPost({
             <View className="p-4">
                 {/* Catégorie et Statut */}
                 <View className="flex-row justify-between items-center mb-2">
-                    <Text variant="caption" className="font-bold uppercase">
-                        {category}
+                    <Text variant="caption" className="font-bold">
+                        {category ? category : 'category'}
                     </Text>
                     <View className="bg-white p-2 rounded-lg">
                         <Text variant="caption">
@@ -66,7 +66,7 @@ export default function CardPost({
                 {/* Date de publication */}
                 <View className="flex flex-row gap-1">
                     <Text variant="caption" className="font-bold">Publié le:</Text>
-                    <Text variant="caption" align="right" style={{ fontStyle: "italic" }}>
+                    <Text variant="caption">
                         {datePublish}
                     </Text>
                 </View>

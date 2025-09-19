@@ -10,7 +10,7 @@ export const apiClient = {
         const response = await fetch(`${API_BASE_URL}${endpoint}`, {
             method: "post",
             headers: {
-                'Content-type': 'application/json'
+                'Content-type': 'application/json; charset=UTF-8',
             },
             body: JSON.stringify(data)
         })

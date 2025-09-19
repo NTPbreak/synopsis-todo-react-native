@@ -83,7 +83,7 @@ const Button = ({
       {loading ? (indicatorType === 1 ?
         <ActivityIndicator
           color={variant === "primary" ? colors.background : colors.primary}
-        /> : <Text style={textStyle}>{titleIndicator + "..."}</Text>
+        /> : <Text style={textStyle}>{titleIndicator ? titleIndicator : 'Chargement' + "..."}</Text>
       ) : (
         title ? <Text style={textStyle}>{title}</Text> : children
       )}
